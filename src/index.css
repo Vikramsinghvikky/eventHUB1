@@ -1,0 +1,474 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html, body {
+    overflow-x: hidden;
+    max-width: 100vw;
+    width: 100%;
+  }
+  body {
+    background-color: #F8F9FA;
+    color: #111827;
+    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  }
+}
+
+/* Custom scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: #E5E7EB;
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #D1D5DB;
+}
+
+/* Continuous Marquee Scroll Animation */
+@keyframes marqueeScroll {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee-scroll {
+  display: flex;
+  width: max-content;
+  animation: marqueeScroll 25s linear infinite;
+  will-change: transform;
+}
+
+.animate-marquee-scroll:hover {
+  animation-play-state: paused;
+}
+
+/* Continuous Anti-Clockwise Circular Marquee Animation */
+@keyframes marqueeCircularAntiClockwise {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-33.333333%);
+  }
+}
+
+.animate-marquee-continuous {
+  display: flex;
+  width: max-content;
+  animation: marqueeCircularAntiClockwise 40s linear infinite;
+  will-change: transform;
+}
+
+.animate-marquee-continuous:hover {
+  animation-play-state: paused;
+}
+
+/* Speed-responsive Card Shake Animations (Exact Video Speeds) */
+@keyframes fastCardShakeSlow {
+  0%, 100% {
+    transform: rotate(0deg);
+  }
+  25% {
+    transform: rotate(-3.5deg);
+  }
+  75% {
+    transform: rotate(3.5deg);
+  }
+}
+
+@keyframes fastCardShakeMed {
+  0%, 100% {
+    transform: rotate(0deg);
+  }
+  25% {
+    transform: rotate(-5deg);
+  }
+  75% {
+    transform: rotate(5deg);
+  }
+}
+
+@keyframes fastCardShakeFast {
+  0%, 100% {
+    transform: rotate(0deg);
+  }
+  25% {
+    transform: rotate(-6.5deg);
+  }
+  75% {
+    transform: rotate(6.5deg);
+  }
+}
+
+.shake-slow {
+  animation: fastCardShakeSlow 0.40s ease-in-out infinite;
+  transform-origin: top center;
+  will-change: transform;
+}
+
+.shake-med {
+  animation: fastCardShakeMed 0.22s ease-in-out infinite;
+  transform-origin: top center;
+  will-change: transform;
+}
+
+.shake-fast {
+  animation: fastCardShakeFast 0.12s ease-in-out infinite;
+  transform-origin: top center;
+  will-change: transform;
+}
+
+/* Floating Orange Ember Sprinkles & Sparkles */
+@keyframes floatSprinkle {
+  0% {
+    transform: translateY(0) scale(0.6) rotate(0deg);
+    opacity: 0.2;
+  }
+  50% {
+    transform: translateY(-24px) scale(1.15) rotate(180deg);
+    opacity: 0.95;
+  }
+  100% {
+    transform: translateY(-48px) scale(0.3) rotate(360deg);
+    opacity: 0;
+  }
+}
+
+.animate-sprinkle-slow {
+  animation: floatSprinkle 1.8s ease-in-out infinite;
+}
+
+.animate-sprinkle-med {
+  animation: floatSprinkle 1.2s ease-in-out infinite;
+}
+
+.animate-sprinkle-fast {
+  animation: floatSprinkle 0.75s ease-in-out infinite;
+}
+
+/* Swirling Curved Energy Light Streaks Orbit */
+@keyframes swirlOrbit {
+  0% {
+    transform: rotate(0deg) translateX(120px) rotate(0deg) scale(0.85);
+    opacity: 0.35;
+  }
+  50% {
+    transform: rotate(180deg) translateX(138px) rotate(-180deg) scale(1.25);
+    opacity: 0.95;
+  }
+  100% {
+    transform: rotate(360deg) translateX(120px) rotate(-360deg) scale(0.85);
+    opacity: 0.35;
+  }
+}
+
+@keyframes swirlOrbitReverse {
+  0% {
+    transform: rotate(360deg) translateX(128px) rotate(-360deg) scale(0.9);
+    opacity: 0.4;
+  }
+  50% {
+    transform: rotate(180deg) translateX(105px) rotate(-180deg) scale(1.3);
+    opacity: 0.9;
+  }
+  100% {
+    transform: rotate(0deg) translateX(128px) rotate(0deg) scale(0.9);
+    opacity: 0.4;
+  }
+}
+
+.animate-swirl-orbit {
+  animation: swirlOrbit 2.4s linear infinite;
+  will-change: transform, opacity;
+}
+
+.animate-swirl-orbit-rev {
+  animation: swirlOrbitReverse 1.9s linear infinite;
+  will-change: transform, opacity;
+}
+
+/* Glowing #FF6B00 Horizontal Laser Scanner Beam */
+@keyframes laserScanFast {
+  0% {
+    top: -5%;
+    opacity: 0;
+  }
+  15% {
+    opacity: 0.9;
+  }
+  85% {
+    opacity: 0.9;
+  }
+  100% {
+    top: 105%;
+    opacity: 0;
+  }
+}
+
+.animate-laser-scan {
+  animation: laserScanFast 1.35s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+  will-change: top, opacity;
+}
+
+/* Glow burst for Crack */
+@keyframes crackFlash {
+  0% {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+  30% {
+    opacity: 1;
+    transform: scale(1.02);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.animate-crack-flash {
+  animation: crackFlash 0.22s ease-out forwards;
+}
+
+/* Scanner & SVG animations */
+@keyframes scanline {
+  0% {
+    top: 0%;
+    opacity: 0.8;
+  }
+  50% {
+    opacity: 1;
+  }
+  100% {
+    top: 96%;
+    opacity: 0.8;
+  }
+}
+
+.animate-scan {
+  animation: scanline 2s ease-in-out infinite alternate;
+}
+
+@keyframes dash {
+  to {
+    stroke-dashoffset: -40;
+  }
+}
+
+.animate-dash {
+  stroke-dasharray: 6 6;
+  animation: dash 2.5s linear infinite;
+}
+
+/* Watermark Mask */
+.watermark-mask {
+  mask-image: linear-gradient(to bottom, rgba(0,0,0,1) 40%, rgba(0,0,0,0) 100%);
+  -webkit-mask-image: linear-gradient(to bottom, rgba(0,0,0,1) 40%, rgba(0,0,0,0) 100%);
+}
+
+/* Subtle glassmorphism */
+.glass-panel {
+  background: rgba(255, 255, 255, 0.88);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+/* Gentle continuous pendulum swing for Login ID Card */
+@keyframes idCardPendulum {
+  0%, 100% {
+    transform: rotate(-2.4deg) translateY(0px);
+  }
+  50% {
+    transform: rotate(2.4deg) translateY(5px);
+  }
+}
+
+.animate-id-pendulum {
+  animation: idCardPendulum 4.6s ease-in-out infinite;
+  transform-origin: top center;
+  will-change: transform;
+}
+
+/* Continuous drifting cloud animations for Login orange panel */
+@keyframes cloudDriftRight {
+  0%, 100% {
+    transform: translateX(0px) translateY(0px);
+  }
+  50% {
+    transform: translateX(28px) translateY(-6px);
+  }
+}
+
+@keyframes cloudDriftLeft {
+  0%, 100% {
+    transform: translateX(0px) translateY(0px);
+  }
+  50% {
+    transform: translateX(-26px) translateY(6px);
+  }
+}
+
+.animate-cloud-slow {
+  animation: cloudDriftRight 11s ease-in-out infinite;
+  will-change: transform;
+}
+
+.animate-cloud-med {
+  animation: cloudDriftLeft 8.5s ease-in-out infinite;
+  will-change: transform;
+}
+
+.animate-cloud-fast {
+  animation: cloudDriftRight 7s ease-in-out infinite;
+  will-change: transform;
+}
+
+/* Gentle 4-point star twinkle for DayNightToggle */
+@keyframes starTwinkle {
+  0%, 100% {
+    opacity: 0.55;
+    transform: scale(0.85);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.15);
+  }
+}
+
+.animate-star-twinkle {
+  animation: starTwinkle 2.4s ease-in-out infinite;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+/* ========================================================
+   EVENTHUB GLOBAL DARK MODE THEME SYSTEM (html.dark)
+   ======================================================== */
+html.dark body {
+  background-color: #0B1120;
+  color: #F9FAFB;
+}
+
+html.dark ::-webkit-scrollbar-thumb {
+  background: #334155;
+}
+html.dark ::-webkit-scrollbar-thumb:hover {
+  background: #475569;
+}
+
+/* Surfaces & Cards (excluding custom-painted toggle & promotional surfaces) */
+html.dark .bg-\[\#F8F9FA\]:not(.preserve-light-surface):not(.preserve-light-surface *):not(.day-night-toggle-preserve):not(.day-night-toggle-preserve *) {
+  background-color: #0B1120 !important;
+}
+
+html.dark .bg-white:not(.preserve-light-surface):not(.preserve-light-surface *):not(.day-night-toggle-preserve):not(.day-night-toggle-preserve *) {
+  background-color: #111827 !important;
+}
+
+html.dark .bg-white\/90:not(.preserve-light-surface):not(.preserve-light-surface *) {
+  background-color: rgba(17, 24, 39, 0.9) !important;
+}
+
+html.dark .bg-white\/80:not(.preserve-light-surface):not(.preserve-light-surface *) {
+  background-color: rgba(17, 24, 39, 0.85) !important;
+}
+
+html.dark .bg-\[\#FAFAFA\]:not(.preserve-light-surface):not(.preserve-light-surface *),
+html.dark .bg-\[\#F3F4F6\]:not(.preserve-light-surface):not(.preserve-light-surface *),
+html.dark .bg-gray-50:not(.preserve-light-surface):not(.preserve-light-surface *),
+html.dark .bg-gray-100:not(.preserve-light-surface):not(.preserve-light-surface *) {
+  background-color: #1E293B !important;
+}
+
+html.dark .from-white:not(.preserve-light-surface) {
+  --tw-gradient-from: #111827 var(--tw-gradient-from-position) !important;
+  --tw-gradient-to: rgb(17 24 39 / 0) var(--tw-gradient-to-position) !important;
+  --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to) !important;
+}
+
+html.dark .bg-\[\#FFF7ED\]:not(.preserve-light-surface):not(.preserve-light-surface *),
+html.dark .bg-\[\#FFFBF5\]:not(.preserve-light-surface):not(.preserve-light-surface *),
+html.dark .bg-orange-50:not(.preserve-light-surface):not(.preserve-light-surface *) {
+  background-color: rgba(255, 107, 0, 0.14) !important;
+}
+
+html.dark .bg-emerald-50:not(.preserve-light-surface),
+html.dark .bg-\[\#ECFDF5\]:not(.preserve-light-surface) {
+  background-color: rgba(16, 185, 129, 0.15) !important;
+}
+
+html.dark .bg-blue-50:not(.preserve-light-surface) {
+  background-color: rgba(59, 130, 246, 0.16) !important;
+}
+
+html.dark .bg-amber-50:not(.preserve-light-surface) {
+  background-color: rgba(245, 158, 11, 0.16) !important;
+}
+
+/* Borders */
+html.dark .border-\[\#E5E7EB\]:not(.preserve-light-surface):not(.preserve-light-surface *),
+html.dark .border-\[\#F3F4F6\]:not(.preserve-light-surface):not(.preserve-light-surface *),
+html.dark .border-\[\#F1F3F5\]:not(.preserve-light-surface):not(.preserve-light-surface *),
+html.dark .border-gray-100:not(.preserve-light-surface):not(.preserve-light-surface *),
+html.dark .border-gray-200:not(.preserve-light-surface):not(.preserve-light-surface *) {
+  border-color: #1F2937 !important;
+}
+
+html.dark .border-\[\#FFEDD5\]:not(.preserve-light-surface),
+html.dark .border-\[\#FED7AA\]:not(.preserve-light-surface),
+html.dark .border-orange-200:not(.preserve-light-surface),
+html.dark .border-orange-200\/90:not(.preserve-light-surface) {
+  border-color: rgba(255, 107, 0, 0.35) !important;
+}
+
+/* Typography */
+html.dark .text-\[\#111827\]:not(.preserve-light-surface):not(.preserve-light-surface *),
+html.dark .text-gray-900:not(.preserve-light-surface):not(.preserve-light-surface *),
+html.dark .text-gray-800:not(.preserve-light-surface):not(.preserve-light-surface *) {
+  color: #F9FAFB !important;
+}
+
+html.dark .text-\[\#374151\]:not(.preserve-light-surface):not(.preserve-light-surface *),
+html.dark .text-gray-700:not(.preserve-light-surface):not(.preserve-light-surface *) {
+  color: #E5E7EB !important;
+}
+
+html.dark .text-\[\#6B7280\]:not(.preserve-light-surface):not(.preserve-light-surface *),
+html.dark .text-gray-600:not(.preserve-light-surface):not(.preserve-light-surface *),
+html.dark .text-gray-500:not(.preserve-light-surface):not(.preserve-light-surface *) {
+  color: #9CA3AF !important;
+}
+
+/* Giant Watermark Footer in Dark Mode */
+html.dark .watermark-mask {
+  color: rgba(255, 255, 255, 0.06) !important;
+}
+
+/* Recharts grid lines in Dark Mode */
+html.dark .recharts-cartesian-grid line {
+  stroke: #1F2937 !important;
+}
+
+/* Form controls in Dark Mode */
+html.dark input:not([type="checkbox"]):not([type="radio"]),
+html.dark select,
+html.dark textarea {
+  background-color: #0F172A !important;
+  color: #F9FAFB !important;
+  border-color: #334155 !important;
+}
+
+html.dark input::placeholder,
+html.dark textarea::placeholder {
+  color: #64748B !important;
+}
